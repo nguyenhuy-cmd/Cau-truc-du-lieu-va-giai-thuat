@@ -27,6 +27,7 @@ class Node {
 class LinkedList {
     constructor() {
         this.head = null;
+        this.taik = null;
         this.size = 0;
     }
     isEmpty() {
@@ -126,20 +127,20 @@ class LinkedList {
     }
 
     // Xóa Giá Trị Trong Danh Sách Liên Kết
-    removeValue(value){
-        if(this.isEmpty()){
+    removeValue(value) {
+        if (this.isEmpty()) {
             return null
         }
-        if(this.head.value === value){
+        if (this.head.value === value) {
             this.head = this.head.next;
             this.size--;
             return value;
-        }else{
+        } else {
             let prev = this.head;
-            while(prev.next && prev.next.value !== value){
+            while (prev.next && prev.next.value !== value) {
                 prev = prev.next;
             }
-            if(prev.next){
+            if (prev.next) {
                 const removedNode = prev.next;
                 prev.next = removedNode.next;
                 this.size--;
@@ -149,6 +150,37 @@ class LinkedList {
         }
     }
 
+    // Tìm kiếm trong danh sách liên kết
+    search(value) {
+        if (this.isEmpty()) {
+            return -1;
+        }
+        let i = 0;
+        let cur = this.head;
+        while (cur) {
+            if (cur.value === value) {
+                return i;
+            }
+            cur = cur.next;
+            i++;
+        }
+        return -1;
+    }
+
+    // Đảo ngược danh sách liên kết 
+    reverse() {
+        let prev = null;
+        let curr = this.head;
+        while (curr) {
+            let next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next
+         }
+         this.head = prev;
+    }
+
+    
 }
 
 const list = new LinkedList();
@@ -185,3 +217,7 @@ list.print();
 
 console.log(list.getSize());
 
+console.log(list.search((20)));
+
+list.reverse();
+list.print()
